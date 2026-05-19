@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://wibj1wkon01r"]
+
+[ext_resource type="Texture2D" uid="uid://dbycgducf5hue" path="res://assets/Sprite/FlappyAsset/bluebird-downflap.png" id="1_071h1"]
+[ext_resource type="Script" uid="uid://dr5lghu3vqwd2" path="res://Scene/Actor/area_2d.gd" id="1_bq3nt"]
+[ext_resource type="Texture2D" uid="uid://cd0ydfyxo0ux7" path="res://assets/Sprite/FlappyAsset/bluebird-midflap.png" id="2_bq3nt"]
+[ext_resource type="Texture2D" uid="uid://db435qm0nn6jf" path="res://assets/Sprite/FlappyAsset/bluebird-upflap.png" id="3_py4p2"]
+[ext_resource type="Texture2D" uid="uid://ccywnh7neg20c" path="res://assets/Sprite/FlappyAsset/redbird-downflap.png" id="4_rh2tq"]
+[ext_resource type="Texture2D" uid="uid://ct3htpb88ufmr" path="res://assets/Sprite/FlappyAsset/redbird-midflap.png" id="5_iq8oy"]
+[ext_resource type="Texture2D" uid="uid://dc6jjbhewtbp7" path="res://assets/Sprite/FlappyAsset/redbird-upflap.png" id="6_o36iy"]
+[ext_resource type="Texture2D" uid="uid://cvqqtuprcpbnv" path="res://assets/Sprite/FlappyAsset/yellowbird-downflap.png" id="7_elxct"]
+[ext_resource type="Texture2D" uid="uid://chfbklg68q4of" path="res://assets/Sprite/FlappyAsset/yellowbird-midflap.png" id="8_16n0f"]
+[ext_resource type="Texture2D" uid="uid://bsoi2jpdhgd6g" path="res://assets/Sprite/FlappyAsset/yellowbird-upflap.png" id="9_qncxo"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5e8sv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_071h1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_bq3nt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_py4p2")
+}],
+"loop": true,
+"name": &"Blue bird",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_rh2tq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_iq8oy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_o36iy")
+}],
+"loop": true,
+"name": &"Red bird",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_elxct")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_16n0f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_qncxo")
+}],
+"loop": true,
+"name": &"Yellow bird",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t01kd"]
+radius = 12.0415945
+
+[node name="Area2D" type="Area2D" unique_id=251849204]
+script = ExtResource("1_bq3nt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1173651340]
+sprite_frames = SubResource("SpriteFrames_5e8sv")
+animation = &"Blue bird"
+frame_progress = 0.7753633
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=615622360]
+shape = SubResource("CircleShape2D_t01kd")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1371893662]
+root_node = NodePath("../AnimatedSprite2D")
