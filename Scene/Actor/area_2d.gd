@@ -4,6 +4,7 @@ signal gameover
 
 @onready var anim_sprite: AnimatedSprite2D = get_node("AnimatedSprite2D")
 @onready var anim_player: AnimationPlayer = get_node("AnimationPlayer")
+@onready var sound: AudioStreamPlayer2D = get_node("AudioStreamPlayer2D")
 
 const JUMP_VELOCITY = -200.0
 const rot_speed = 300.0
@@ -17,7 +18,13 @@ func _ready():
 	player_move(true)  # Diubah menjadi true agar burung merespons kode di _process
 	random_bird()
 
-func _on_body_entered(_body):
+func _on_area_entered(_area):
+	if _area.name == "ScoreArea":
+		get_parent().get_node("ScoreManager").add_score()
+		_area.queue_free()
+		return
+	sound.stream = load("res://assets/Music/hit.ogg")
+	sound.play()
 	anim_sprite.stop()
 	gameover.emit()
 
@@ -35,6 +42,7 @@ func _process(delta):
 	if Input.is_action_just_pressed("jump") or screen_touch.is_pressed():
 		velocity.y = JUMP_VELOCITY
 		anim_sprite.play(anim_sprite.animation)
+		sound.play()
 		
 	# 4. Menggerakkan posisi burung
 	position += velocity * delta

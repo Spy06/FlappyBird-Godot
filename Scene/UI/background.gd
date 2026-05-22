@@ -9,3 +9,6 @@ func _ready():
 
 func _process(delta):
 	scroll_offset.x -= scroll_speed * delta
+
+func stop_moving() -> void:
+	set_process(false)

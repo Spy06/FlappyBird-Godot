@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dbvmuwsv4fj1u" path="res://Scene/UI/background.gd" id="1_8vlts"]
 [ext_resource type="Texture2D" uid="uid://0gq0km813dve" path="res://assets/Sprite/FlappyAsset/background-1.png" id="1_s4h40"]
-[ext_resource type="Texture2D" uid="uid://cavivmd272yej" path="res://assets/Sprite/FlappyAsset/base.png" id="2_8vlts"]
 
 [node name="Background" type="ParallaxBackground" unique_id=519415453]
 script = ExtResource("1_8vlts")
@@ -14,10 +13,3 @@ motion_mirroring = Vector2(288, 0)
 [node name="Sprite2D" type="Sprite2D" parent="Langit" unique_id=1692710157]
 position = Vector2(143, 256)
 texture = ExtResource("1_s4h40")
-
-[node name="Lantai" type="ParallaxLayer" parent="." unique_id=455382686]
-motion_mirroring = Vector2(244, 0)
-
-[node name="Sprite2D" type="Sprite2D" parent="Lantai" unique_id=1935453578]
-position = Vector2(166, 454)
-texture = ExtResource("2_8vlts")

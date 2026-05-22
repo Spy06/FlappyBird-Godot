@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cc78tv2cwo5h3"]
+
+[ext_resource type="Script" uid="uid://crl2m4cpm3i3r" path="res://Scene/UI/pipa.gd" id="1_fq8mj"]
+[ext_resource type="Texture2D" uid="uid://doiqe7wn8ptt1" path="res://assets/Sprite/FlappyAsset/pipe-green.png" id="1_t4aws"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fq8mj"]
+size = Vector2(52, 320)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_orj1t"]
+size = Vector2(52, 320)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aexuk"]
+
+[node name="pipa" type="Node2D" unique_id=1569330805 groups=["pipa"]]
+script = ExtResource("1_fq8mj")
+
+[node name="atas" type="Area2D" parent="." unique_id=2142079334]
+
+[node name="Sprite2D" type="Sprite2D" parent="atas" unique_id=268233850]
+texture = ExtResource("1_t4aws")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="atas" unique_id=578263404]
+shape = SubResource("RectangleShape2D_fq8mj")
+
+[node name="bawah" type="Area2D" parent="." unique_id=1401107150]
+position = Vector2(0, 425)
+
+[node name="Sprite2D" type="Sprite2D" parent="bawah" unique_id=39022532]
+texture = ExtResource("1_t4aws")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bawah" unique_id=1872259085]
+shape = SubResource("RectangleShape2D_orj1t")
+
+[node name="ScoreArea" type="Area2D" parent="." unique_id=1336233617]
+position = Vector2(0, 212)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea" unique_id=807212618]
+scale = Vector2(1, 5)
+shape = SubResource("RectangleShape2D_aexuk")

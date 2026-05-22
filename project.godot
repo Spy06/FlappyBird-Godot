@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Flappy Bird"
+config/name="Base"
 run/main_scene="uid://fyxlxdmh1mkv"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
